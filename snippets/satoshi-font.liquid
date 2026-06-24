@@ -1,0 +1,37 @@
+{%- doc -%}
+  Loads Satoshi for theme body text from bundled variable font assets.
+{%- enddoc -%}
+
+{% if settings.use_satoshi_body %}
+  {% liquid
+    assign satoshi_variable_url = 'satoshi-variable.woff2' | asset_url
+    assign satoshi_variable_italic_url = 'satoshi-variable-italic.woff2' | asset_url
+  %}
+
+  {% style %}
+    @font-face {
+      font-family: 'Satoshi';
+      src: url('{{ satoshi_variable_url }}') format('woff2');
+      font-weight: 300 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Satoshi';
+      src: url('{{ satoshi_variable_italic_url }}') format('woff2');
+      font-weight: 300 900;
+      font-style: italic;
+      font-display: swap;
+    }
+  {% endstyle %}
+
+  <link
+    rel="preload"
+    href="{{ satoshi_variable_url }}"
+    as="font"
+    type="font/woff2"
+    crossorigin
+    fetchpriority="low"
+  >
+{% endif %}

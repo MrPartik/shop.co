@@ -1,40 +1,35 @@
 {%- doc -%}
-  Loads Integral CF for theme headings.
-
-  Upload your licensed .woff2 in Theme settings → Typography → Integral CF font file,
-  or add assets/integral-cf-bold.woff2 to the theme.
+  Loads Integral CF for theme headings from bundled theme assets.
 {%- enddoc -%}
 
-{% liquid
-  assign integral_cf_url = blank
-  assign integral_cf_format = 'woff2'
-  assign integral_cf_mime = 'font/woff2'
-
-  if settings.integral_cf_font != blank
-    assign integral_cf_url = settings.integral_cf_font | file_url
-    assign integral_cf_ext = settings.integral_cf_font | split: '.' | last | downcase
-    case integral_cf_ext
-      when 'woff'
-        assign integral_cf_format = 'woff'
-        assign integral_cf_mime = 'font/woff'
-      when 'otf'
-        assign integral_cf_format = 'opentype'
-        assign integral_cf_mime = 'font/otf'
-      when 'ttf'
-        assign integral_cf_format = 'truetype'
-        assign integral_cf_mime = 'font/ttf'
-    endcase
-  else
-    assign integral_cf_url = 'integral-cf-bold.woff2' | asset_url
-  endif
-%}
-
 {% if settings.use_integral_cf_heading %}
+  {% liquid
+    assign integral_cf_bold_url = 'integral-cf-bold.otf' | asset_url
+    assign integral_cf_extrabold_url = 'integral-cf-extrabold.otf' | asset_url
+    assign integral_cf_heavy_url = 'integral-cf-heavy.otf' | asset_url
+  %}
+
   {% style %}
     @font-face {
       font-family: 'Integral CF';
-      src: url('{{ integral_cf_url }}') format('{{ integral_cf_format }}');
-      font-weight: 700 900;
+      src: url('{{ integral_cf_bold_url }}') format('opentype');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Integral CF';
+      src: url('{{ integral_cf_extrabold_url }}') format('opentype');
+      font-weight: 800;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Integral CF';
+      src: url('{{ integral_cf_heavy_url }}') format('opentype');
+      font-weight: 900;
       font-style: normal;
       font-display: swap;
     }
@@ -42,9 +37,9 @@
 
   <link
     rel="preload"
-    href="{{ integral_cf_url }}"
+    href="{{ integral_cf_bold_url }}"
     as="font"
-    type="{{ integral_cf_mime }}"
+    type="font/otf"
     crossorigin
     fetchpriority="low"
   >

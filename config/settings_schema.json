@@ -117,6 +117,21 @@
       },
       {
         "type": "header",
+        "content": "Satoshi (body)"
+      },
+      {
+        "type": "checkbox",
+        "id": "use_satoshi_body",
+        "label": "Use Satoshi for body text",
+        "default": true
+      },
+      {
+        "type": "paragraph",
+        "content": "Satoshi Variable is loaded from theme assets (assets/satoshi-variable.woff2 and satoshi-variable-italic.woff2).",
+        "visible_if": "{{ settings.use_satoshi_body }}"
+      },
+      {
+        "type": "header",
         "content": "Integral CF (headings)"
       },
       {
@@ -126,11 +141,8 @@
         "default": true
       },
       {
-        "type": "file",
-        "id": "integral_cf_font",
-        "label": "Integral CF font file",
-        "info": "Upload your licensed Integral CF .woff2 (Bold or Heavy). If empty, the theme uses assets/integral-cf-bold.woff2.",
-        "accept": ".woff2,.woff,.otf,.ttf",
+        "type": "paragraph",
+        "content": "Integral CF Bold, Extra Bold, and Heavy are loaded from theme assets (assets/integral-cf-*.otf). Replace those files to use a licensed webfont.",
         "visible_if": "{{ settings.use_integral_cf_heading }}"
       },
       {

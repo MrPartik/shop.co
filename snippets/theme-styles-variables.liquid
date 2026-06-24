@@ -43,42 +43,58 @@
     assign accent_font_bold_italic_face_id = '[accent_font_bold_italic_family]-[accent_font_bold_italic_weight]-[accent_font_bold_italic_style]|' | replace: '[accent_font_bold_italic_family]', accent_font_bold_italic.family | replace: '[accent_font_bold_italic_weight]', accent_font_bold_italic.weight | replace: '[accent_font_bold_italic_style]', accent_font_bold_italic.style
 
     unless rendered_fonts contains primary_font_face_id
-      echo primary_font | font_face: font_display: 'swap'
+      unless settings.use_satoshi_body
+        echo primary_font | font_face: font_display: 'swap'
+      endunless
       assign rendered_fonts = rendered_fonts | append: primary_font_face_id
     endunless
 
     unless rendered_fonts contains primary_font_bold_face_id
-      echo primary_font_bold | font_face: font_display: 'swap'
+      unless settings.use_satoshi_body
+        echo primary_font_bold | font_face: font_display: 'swap'
+      endunless
       assign rendered_fonts = rendered_fonts | append: primary_font_bold_face_id
     endunless
 
     unless rendered_fonts contains primary_font_italic_face_id
-      echo primary_font_italic | font_face: font_display: 'swap'
+      unless settings.use_satoshi_body
+        echo primary_font_italic | font_face: font_display: 'swap'
+      endunless
       assign rendered_fonts = rendered_fonts | append: primary_font_italic_face_id
     endunless
 
     unless rendered_fonts contains primary_font_bold_italic_face_id
-      echo primary_font_bold_italic | font_face: font_display: 'swap'
+      unless settings.use_satoshi_body
+        echo primary_font_bold_italic | font_face: font_display: 'swap'
+      endunless
       assign rendered_fonts = rendered_fonts | append: primary_font_bold_italic_face_id
     endunless
 
     unless rendered_fonts contains secondary_font_face_id
-      echo secondary_font | font_face: font_display: 'swap'
+      unless settings.use_satoshi_body
+        echo secondary_font | font_face: font_display: 'swap'
+      endunless
       assign rendered_fonts = rendered_fonts | append: secondary_font_face_id
     endunless
 
     unless rendered_fonts contains secondary_font_bold_face_id
-      echo secondary_font_bold | font_face: font_display: 'swap'
+      unless settings.use_satoshi_body
+        echo secondary_font_bold | font_face: font_display: 'swap'
+      endunless
       assign rendered_fonts = rendered_fonts | append: secondary_font_bold_face_id
     endunless
 
     unless rendered_fonts contains secondary_font_italic_face_id
-      echo secondary_font_italic | font_face: font_display: 'swap'
+      unless settings.use_satoshi_body
+        echo secondary_font_italic | font_face: font_display: 'swap'
+      endunless
       assign rendered_fonts = rendered_fonts | append: secondary_font_italic_face_id
     endunless
 
     unless rendered_fonts contains secondary_font_bold_italic_face_id
-      echo secondary_font_bold_italic | font_face: font_display: 'swap'
+      unless settings.use_satoshi_body
+        echo secondary_font_bold_italic | font_face: font_display: 'swap'
+      endunless
       assign rendered_fonts = rendered_fonts | append: secondary_font_bold_italic_face_id
     endunless
 
@@ -164,12 +180,12 @@
     --letter-spacing-md: 0.13em;
 
     /* Font families */
-    --font-body--family: {{ settings.type_body_font.family }}, {{ settings.type_body_font.fallback_families }};
-    --font-body--style: {{ settings.type_body_font.style }};
-    --font-body--weight: {{ settings.type_body_font.weight }};
-    --font-subheading--family: {{ settings.type_subheading_font.family }}, {{ settings.type_subheading_font.fallback_families }};
-    --font-subheading--style: {{ settings.type_subheading_font.style }};
-    --font-subheading--weight: {{ settings.type_subheading_font.weight }};
+    --font-body--family: {% if settings.use_satoshi_body %}'Satoshi', {% endif %}{{ settings.type_body_font.fallback_families }};
+    --font-body--style: {% if settings.use_satoshi_body %}normal{% else %}{{ settings.type_body_font.style }}{% endif %};
+    --font-body--weight: {% if settings.use_satoshi_body %}400{% else %}{{ settings.type_body_font.weight }}{% endif %};
+    --font-subheading--family: {% if settings.use_satoshi_body %}'Satoshi', {% endif %}{{ settings.type_subheading_font.fallback_families }};
+    --font-subheading--style: {% if settings.use_satoshi_body %}normal{% else %}{{ settings.type_subheading_font.style }}{% endif %};
+    --font-subheading--weight: {% if settings.use_satoshi_body %}500{% else %}{{ settings.type_subheading_font.weight }}{% endif %};
     --font-heading--family: {% if settings.use_integral_cf_heading %}'Integral CF', {% endif %}{{ settings.type_heading_font.fallback_families }};
     --font-heading--style: {% if settings.use_integral_cf_heading %}normal{% else %}{{ settings.type_heading_font.style }}{% endif %};
     --font-heading--weight: {% if settings.use_integral_cf_heading %}700{% else %}{{ settings.type_heading_font.weight }}{% endif %};
