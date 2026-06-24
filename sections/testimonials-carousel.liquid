@@ -20,10 +20,7 @@
 >
   <div
     class="testimonials-carousel__header"
-    style="
-      --tc-heading-color: {{ section.settings.heading_color }};
-      --tc-header-padding: {{ section.settings.header_padding_inline }}px;
-    "
+    style="--tc-heading-color: {{ section.settings.heading_color }};"
   >
     {% if section.settings.heading != blank %}
       <h2 class="testimonials-carousel__heading">{{ section.settings.heading | escape }}</h2>
@@ -36,8 +33,8 @@
         data-carousel-prev
         aria-label="{{ 'accessibility.previous' | t | default: 'Previous' }}"
       >
-        <span class="svg-wrapper testimonials-carousel__arrow-icon testimonials-carousel__arrow-icon--prev">
-          {{- 'icon-arrow.svg' | inline_asset_content -}}
+        <span class="svg-wrapper testimonials-carousel__arrow-icon">
+          {{- 'icon-testimonial-arrow-left.svg' | inline_asset_content -}}
         </span>
       </button>
       <button
@@ -47,7 +44,7 @@
         aria-label="{{ 'accessibility.next' | t | default: 'Next' }}"
       >
         <span class="svg-wrapper testimonials-carousel__arrow-icon">
-          {{- 'icon-arrow.svg' | inline_asset_content -}}
+          {{- 'icon-testimonial-arrow-right.svg' | inline_asset_content -}}
         </span>
       </button>
     </div>
@@ -115,12 +112,29 @@
     overflow: hidden;
   }
 
+  .testimonials-carousel-section.section--full-width > .testimonials-carousel__header {
+    grid-column: 2;
+    width: 100%;
+  }
+
+  .testimonials-carousel-section.section--full-width > .testimonials-carousel {
+    grid-column: 1 / -1;
+  }
+
+  @media screen and (max-width: 749px) {
+    .testimonials-carousel-section.section--full-width > .testimonials-carousel {
+      grid-column: 2;
+      width: 100%;
+      min-width: 0;
+    }
+  }
+
   .testimonials-carousel__header {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1.5rem;
-    padding-inline: max(var(--tc-header-padding), var(--page-margin));
+    padding-inline: 0;
     margin-bottom: 1.5rem;
   }
 
@@ -149,31 +163,22 @@
     width: 2.75rem;
     height: 2.75rem;
     padding: 0;
-    border: 1px solid rgb(0 0 0 / 0.12);
-    border-radius: 50%;
+    border: none;
+    border-radius: 0;
     background: transparent;
     color: #000;
     cursor: pointer;
-    transition: opacity 0.2s ease, border-color 0.2s ease;
+    transition: opacity 0.2s ease;
   }
 
-  .testimonials-carousel__arrow:hover:not(:disabled) {
-    border-color: rgb(0 0 0 / 0.35);
-  }
-
-  .testimonials-carousel__arrow:disabled {
-    opacity: 0.35;
-    cursor: not-allowed;
+  .testimonials-carousel__arrow:hover {
+    opacity: 0.65;
   }
 
   .testimonials-carousel__arrow-icon {
     display: flex;
-    width: 1.125rem;
-    height: 1.125rem;
-  }
-
-  .testimonials-carousel__arrow-icon--prev {
-    transform: rotate(180deg);
+    width: 1.5rem;
+    height: 1.5rem;
   }
 
   .testimonials-carousel {
@@ -276,6 +281,12 @@
     -webkit-mask-image: linear-gradient(to left, #000 15%, transparent 100%);
   }
 
+  @media screen and (max-width: 749px) {
+    .testimonials-carousel__edge {
+      display: none;
+    }
+  }
+
   @media screen and (min-width: 750px) {
     .testimonials-carousel__header {
       margin-bottom: 2.5rem;
@@ -311,16 +322,6 @@
       "id": "heading_color",
       "label": "Heading color",
       "default": "#000000"
-    },
-    {
-      "type": "range",
-      "id": "header_padding_inline",
-      "label": "Header side padding",
-      "min": 16,
-      "max": 80,
-      "step": 4,
-      "unit": "px",
-      "default": 40
     },
     {
       "type": "header",

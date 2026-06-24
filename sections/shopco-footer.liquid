@@ -1,0 +1,685 @@
+{% liquid
+  if section.settings.background_color != blank
+    render 'contrast-override', background_color: section.settings.background_color, section_id: section.id
+  endif
+%}
+
+<div
+  class="shopco-footer-wrapper{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"
+  style="
+    --shopco-footer-bg: {{ section.settings.background_color }};
+    --shopco-newsletter-bg: {{ section.settings.newsletter_background }};
+    --shopco-newsletter-radius: {{ section.settings.newsletter_border_radius }}px;
+    --shopco-newsletter-radius-mobile: {{ section.settings.newsletter_border_radius_mobile }}px;
+    --shopco-newsletter-overlap: {{ section.settings.newsletter_overlap }}px;
+  "
+>
+  <div class="section-background shopco-footer-wrapper__background{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"></div>
+
+  <div class="section section--page-width shopco-footer">
+    {% if section.settings.show_newsletter %}
+      <div class="shopco-footer__newsletter">
+        <div class="shopco-footer__newsletter-copy">
+          {% if section.settings.newsletter_heading != blank %}
+            <h2 class="shopco-footer__newsletter-heading">{{ section.settings.newsletter_heading | escape }}</h2>
+          {% endif %}
+        </div>
+
+        <div class="shopco-footer__newsletter-form-wrap">
+          {% form 'customer', class: 'shopco-footer__newsletter-form' %}
+            <input type="hidden" name="contact[tags]" value="newsletter">
+            <label class="visually-hidden" for="ShopcoFooterEmail-{{ section.id }}">
+              {{ section.settings.email_placeholder | default: 'Email' }}
+            </label>
+            <div class="shopco-footer__email-field">
+              <span class="shopco-footer__email-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M3.5 5.8 10 10.7l6.5-4.9M4.8 14.5h10.4c.8 0 1.3-.5 1.3-1.3V6.8c0-.8-.5-1.3-1.3-1.3H4.8c-.8 0-1.3.5-1.3 1.3v6.4c0 .8.5 1.3 1.3 1.3z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <input
+                id="ShopcoFooterEmail-{{ section.id }}"
+                class="shopco-footer__email-input"
+                type="email"
+                name="contact[email]"
+                value="{{ form.email }}"
+                placeholder="{{ section.settings.email_placeholder | escape }}"
+                autocorrect="off"
+                autocapitalize="off"
+                autocomplete="email"
+                required
+                {% if form.errors %}
+                  aria-invalid="true"
+                {% endif %}
+              >
+            </div>
+            <button type="submit" class="shopco-footer__subscribe-button">
+              {{ section.settings.subscribe_label | escape }}
+            </button>
+            {% if form.errors %}
+              <p class="shopco-footer__form-message shopco-footer__form-message--error">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+            {% elsif form.posted_successfully? %}
+              <p class="shopco-footer__form-message shopco-footer__form-message--success">{{ 'blocks.email_signup.success' | t | default: 'Thanks for subscribing!' }}</p>
+            {% endif %}
+          {% endform %}
+        </div>
+      </div>
+    {% endif %}
+
+    <div class="shopco-footer__main">
+      <div class="shopco-footer__brand">
+        <a href="{{ routes.root_url }}" class="shopco-footer__logo">
+          {% if settings.logo != blank %}
+            {{
+              settings.logo
+              | image_url: width: 280
+              | image_tag:
+                class: 'shopco-footer__logo-image',
+                widths: '140, 200, 280',
+                alt: shop.name,
+                loading: 'lazy'
+            }}
+          {% else %}
+            <span class="shopco-footer__logo-text">{{ shop.name | escape }}</span>
+          {% endif %}
+        </a>
+
+        {% if section.settings.brand_description != blank %}
+          <p class="shopco-footer__description">{{ section.settings.brand_description | escape }}</p>
+        {% endif %}
+
+        <div class="shopco-footer__socials">
+          {% render 'shopco-footer-social', platform: 'twitter', url: section.settings.twitter_url, active_highlight: section.settings.highlighted_social %}
+          {% render 'shopco-footer-social', platform: 'facebook', url: section.settings.facebook_url, active_highlight: section.settings.highlighted_social %}
+          {% render 'shopco-footer-social', platform: 'instagram', url: section.settings.instagram_url, active_highlight: section.settings.highlighted_social %}
+          {% render 'shopco-footer-social', platform: 'github', url: section.settings.github_url, active_highlight: section.settings.highlighted_social %}
+        </div>
+      </div>
+
+      <div class="shopco-footer__menus">
+        {% for block in section.blocks %}
+          {% if block.type == 'menu_column' %}
+            <div class="shopco-footer__column" {{ block.shopify_attributes }}>
+              {% if block.settings.heading != blank %}
+                <h3 class="shopco-footer__column-heading">{{ block.settings.heading | escape }}</h3>
+              {% endif %}
+              {% if block.settings.menu != blank %}
+                <ul class="shopco-footer__links list-unstyled">
+                  {% for link in block.settings.menu.links %}
+                    <li>
+                      <a href="{{ link.url }}" class="shopco-footer__link">{{ link.title | escape }}</a>
+                    </li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="shopco-footer__bottom">
+      <p class="shopco-footer__copyright">
+        {% if section.settings.copyright_text != blank %}
+          {{ section.settings.copyright_text | escape }}
+        {% else %}
+          {{ shop.name | escape }} &copy; {{ 'now' | date: '%Y' }}, {{ 'content.all_rights_reserved' | t | default: 'All Rights Reserved' }}
+        {% endif %}
+      </p>
+
+      {% if section.settings.show_payment_icons %}
+        <div class="shopco-footer__payments">
+          <span class="visually-hidden">{{ 'blocks.payment_methods' | t }}</span>
+          <ul class="shopco-footer__payments-list list-unstyled" role="list">
+            {% for type in shop.enabled_payment_types %}
+              <li class="shopco-footer__payments-item">
+                {{ type | payment_type_svg_tag: class: 'shopco-footer__payment-icon' }}
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .shopco-footer-wrapper {
+    position: relative;
+    margin-top: var(--shopco-newsletter-overlap, 7rem);
+  }
+
+  .shopco-footer-wrapper__background {
+    background-color: var(--shopco-footer-bg, #f0f0f0);
+  }
+
+  .shopco-footer {
+    position: relative;
+    z-index: 1;
+    padding-block: 0 3rem;
+  }
+
+  .shopco-footer__newsletter {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: calc(var(--shopco-newsletter-overlap, 7rem) * -1);
+    margin-bottom: 2.5rem;
+    padding: 2rem 1.5rem;
+    border-radius: var(--shopco-newsletter-radius-mobile, 20px);
+    background: var(--shopco-newsletter-bg, #000);
+    color: #fff;
+  }
+
+  .shopco-footer__newsletter-heading {
+    margin: 0;
+    font-family: var(--font-heading--family);
+    font-weight: 700;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    line-height: 1.08;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    color: #fff;
+  }
+
+  .shopco-footer__newsletter-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: 100%;
+  }
+
+  .shopco-footer__email-field {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 0.875rem 1.125rem;
+    border-radius: 999px;
+    background: #fff;
+    color: rgb(0 0 0 / 0.45);
+  }
+
+  .shopco-footer__email-icon {
+    display: flex;
+    flex-shrink: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .shopco-footer__email-input {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color: #000;
+    font-family: var(--font-body--family);
+    font-size: 1rem;
+    line-height: 1.4;
+    outline: none;
+  }
+
+  .shopco-footer__email-input::placeholder {
+    color: rgb(0 0 0 / 0.45);
+  }
+
+  .shopco-footer__subscribe-button {
+    width: 100%;
+    padding: 0.9375rem 1.5rem;
+    border: 0;
+    border-radius: 999px;
+    background: #fff;
+    color: #000;
+    font-family: var(--font-body--family);
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+  }
+
+  .shopco-footer__subscribe-button:hover {
+    opacity: 0.85;
+  }
+
+  .shopco-footer__form-message {
+    margin: 0.25rem 0 0;
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  .shopco-footer__form-message--error {
+    color: #ffb4b4;
+  }
+
+  .shopco-footer__form-message--success {
+    color: #b9f6ca;
+  }
+
+  .shopco-footer__main {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem 1.5rem;
+    padding-top: 0.5rem;
+  }
+
+  .shopco-footer__menus {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1.5rem;
+  }
+
+  .shopco-footer__logo {
+    display: inline-flex;
+    text-decoration: none;
+    color: #000;
+  }
+
+  .shopco-footer__logo-text {
+    font-family: var(--font-heading--family);
+    font-weight: 700;
+    font-size: 1.75rem;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
+
+  .shopco-footer__logo-image {
+    width: auto;
+    height: 1.75rem;
+    object-fit: contain;
+  }
+
+  .shopco-footer__description {
+    margin: 1rem 0 0;
+    max-width: 18rem;
+    font-family: var(--font-body--family);
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: rgb(0 0 0 / 0.55);
+  }
+
+  .shopco-footer__socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+  }
+
+  .shopco-footer__social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border: 1px solid rgb(0 0 0 / 0.12);
+    border-radius: 50%;
+    background: #fff;
+    color: #000;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .shopco-footer__social-link--highlighted,
+  .shopco-footer__social-link:hover,
+  .shopco-footer__social-link:focus-visible {
+    background: #000;
+    border-color: #000;
+    color: #fff;
+  }
+
+  .shopco-footer__social-icon {
+    display: flex;
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  .shopco-footer__social-icon svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .shopco-footer__column-heading {
+    margin: 0 0 1rem;
+    font-family: var(--font-body--family);
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgb(0 0 0);
+  }
+
+  .shopco-footer__links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    margin: 0;
+    padding: 0;
+  }
+
+  .shopco-footer__link {
+    font-family: var(--font-body--family);
+    font-size: 1rem;
+    line-height: 1.45;
+    color: rgb(0 0 0 / 0.55);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .shopco-footer__link:hover {
+    color: #000;
+  }
+
+  .shopco-footer__bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgb(0 0 0 / 0.1);
+  }
+
+  .shopco-footer__copyright {
+    margin: 0;
+    font-family: var(--font-body--family);
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: rgb(0 0 0 / 0.45);
+    text-align: center;
+  }
+
+  .shopco-footer__payments-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+  }
+
+  .shopco-footer__payments-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 3rem;
+    min-height: 2rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.375rem;
+    background: #fff;
+  }
+
+  .shopco-footer__payment-icon {
+    display: block;
+    width: auto;
+    height: 1.25rem;
+  }
+
+  @media screen and (min-width: 750px) {
+    .shopco-footer__newsletter {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2.5rem;
+      padding: 3.25rem 3.5rem;
+      border-radius: var(--shopco-newsletter-radius, 40px);
+      margin-bottom: 4rem;
+    }
+
+    .shopco-footer__newsletter-copy {
+      flex: 1 1 55%;
+      max-width: 36rem;
+    }
+
+    .shopco-footer__newsletter-form-wrap {
+      flex: 1 1 40%;
+      max-width: 22rem;
+    }
+
+    .shopco-footer__main {
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 2.65fr);
+      align-items: start;
+      gap: 2rem;
+    }
+
+    .shopco-footer__menus {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 2rem;
+    }
+
+    .shopco-footer__bottom {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .shopco-footer__copyright {
+      text-align: left;
+    }
+
+    .shopco-footer__payments-list {
+      justify-content: flex-end;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "SHOP.CO Footer",
+  "tag": "footer",
+  "class": "shopco-footer-section",
+  "enabled_on": {
+    "groups": ["footer"]
+  },
+  "max_blocks": 8,
+  "blocks": [
+    {
+      "type": "menu_column",
+      "name": "Link column",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Company"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "header",
+      "content": "Newsletter"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_newsletter",
+      "label": "Show newsletter",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "newsletter_heading",
+      "label": "Newsletter heading",
+      "default": "STAY UPTO DATE ABOUT OUR LATEST OFFERS"
+    },
+    {
+      "type": "text",
+      "id": "email_placeholder",
+      "label": "Email placeholder",
+      "default": "Enter your email address"
+    },
+    {
+      "type": "text",
+      "id": "subscribe_label",
+      "label": "Subscribe button label",
+      "default": "Subscribe to Newsletter"
+    },
+    {
+      "type": "color",
+      "id": "newsletter_background",
+      "label": "Newsletter background",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "newsletter_border_radius",
+      "label": "Newsletter border radius",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "newsletter_border_radius_mobile",
+      "label": "Newsletter border radius on mobile",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "newsletter_overlap",
+      "label": "Newsletter overlap",
+      "min": 48,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 112,
+      "info": "How far the newsletter banner overlaps the section above."
+    },
+    {
+      "type": "header",
+      "content": "Brand"
+    },
+    {
+      "type": "textarea",
+      "id": "brand_description",
+      "label": "Brand description",
+      "default": "We have clothes that suits your style and which you're proud to wear. From women to men."
+    },
+    {
+      "type": "header",
+      "content": "Social links"
+    },
+    {
+      "type": "url",
+      "id": "twitter_url",
+      "label": "Twitter / X"
+    },
+    {
+      "type": "url",
+      "id": "facebook_url",
+      "label": "Facebook"
+    },
+    {
+      "type": "url",
+      "id": "instagram_url",
+      "label": "Instagram"
+    },
+    {
+      "type": "url",
+      "id": "github_url",
+      "label": "GitHub"
+    },
+    {
+      "type": "select",
+      "id": "highlighted_social",
+      "label": "Highlighted social icon",
+      "info": "Choose which icon uses the filled black style by default. Others invert on hover.",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "twitter",
+          "label": "Twitter / X"
+        },
+        {
+          "value": "facebook",
+          "label": "Facebook"
+        },
+        {
+          "value": "instagram",
+          "label": "Instagram"
+        },
+        {
+          "value": "github",
+          "label": "GitHub"
+        }
+      ],
+      "default": "facebook"
+    },
+    {
+      "type": "header",
+      "content": "Bottom bar"
+    },
+    {
+      "type": "text",
+      "id": "copyright_text",
+      "label": "Copyright text",
+      "default": "Shop.co © 2000-2023, All Rights Reserved"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment_icons",
+      "label": "Show payment icons",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Section"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#f0f0f0"
+    }
+  ],
+  "presets": [
+    {
+      "name": "SHOP.CO Footer",
+      "category": "Footer",
+      "blocks": [
+        {
+          "type": "menu_column",
+          "settings": {
+            "heading": "COMPANY"
+          }
+        },
+        {
+          "type": "menu_column",
+          "settings": {
+            "heading": "HELP"
+          }
+        },
+        {
+          "type": "menu_column",
+          "settings": {
+            "heading": "FAQ"
+          }
+        },
+        {
+          "type": "menu_column",
+          "settings": {
+            "heading": "RESOURCES"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

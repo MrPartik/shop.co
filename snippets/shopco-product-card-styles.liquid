@@ -1,0 +1,136 @@
+{% stylesheet %}
+  .section-resource-list .product-grid__card {
+    --product-card-gap: 12px;
+    overflow: visible;
+    padding-block: 0;
+  }
+
+  .section-resource-list .card-gallery {
+    background-color: #f0f0f0;
+    border-radius: 20px;
+    aspect-ratio: 1 / 1.02;
+    min-height: 220px;
+  }
+
+  .section-resource-list .card-gallery .product-media-container.media-fit img,
+  .section-resource-list .card-gallery .product-media-container.media-fit-contain img {
+    object-fit: contain;
+  }
+
+  .section-resource-list .card-gallery .product-badges__badge.color-custom-badge-sale {
+    display: none;
+  }
+
+  .section-resource-list product-card a.user-select-text .text-block,
+  .section-resource-list product-card a.user-select-text .text-block > *,
+  .section-resource-list product-card a.user-select-text .text-block :is(p, h1, h2, h3, h4, h5, h6) {
+    --font-weight: 700;
+    font-family: var(--font-body--family);
+    font-weight: 700;
+    font-size: 1.25rem;
+    line-height: 1.35;
+    letter-spacing: 0;
+    color: #000;
+  }
+
+  .section-resource-list product-card product-price.custom-typography {
+    --font-weight: 700;
+  }
+
+  .section-resource-list product-card product-price .price__inline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.625rem;
+  }
+
+  .section-resource-list product-card product-price .price,
+  .section-resource-list product-card product-price .price-item--sale {
+    font-family: var(--font-body--family);
+    font-weight: 700;
+    font-size: 1.5rem;
+    line-height: 1.2;
+    letter-spacing: 0;
+    color: #000;
+  }
+
+  .section-resource-list product-card product-price .compare-at-price {
+    font-family: var(--font-body--family);
+    font-weight: 400;
+    font-size: 1.5rem;
+    line-height: 1.2;
+    color: rgb(0 0 0 / 0.4);
+    text-decoration-line: line-through;
+    text-decoration-thickness: 1px;
+    text-decoration-color: rgb(0 0 0 / 0.35);
+  }
+
+  .section-resource-list .shopco-discount-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.3125rem 0.75rem;
+    border-radius: 999px;
+    background-color: #ffebee;
+    color: #ff3333;
+    font-family: var(--font-body--family);
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+
+  .section-resource-list .shopco-product-list__footer {
+    display: flex;
+    justify-content: center;
+    margin-top: 1rem;
+    width: 100%;
+    grid-column: 2;
+  }
+
+  .section-resource-list .shopco-view-all-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 10.5rem;
+    padding: 0.875rem 2rem;
+    border: 1px solid rgb(0 0 0 / 0.12);
+    border-radius: 999px;
+    background: transparent;
+    color: #000;
+    font-family: var(--font-body--family);
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.2;
+    text-decoration: none;
+    transition: border-color 0.2s ease, opacity 0.2s ease;
+  }
+
+  .section-resource-list .shopco-view-all-button:hover {
+    border-color: rgb(0 0 0 / 0.35);
+    opacity: 0.85;
+  }
+
+  @media screen and (max-width: 749px) {
+    .section-resource-list .card-gallery {
+      min-height: 180px;
+    }
+
+    .section-resource-list product-card a.user-select-text .text-block,
+    .section-resource-list product-card a.user-select-text .text-block > *,
+    .section-resource-list product-card a.user-select-text .text-block :is(p, h1, h2, h3, h4, h5, h6) {
+      font-size: 1.125rem;
+    }
+
+    .section-resource-list product-card product-price .price,
+    .section-resource-list product-card product-price .price-item--sale,
+    .section-resource-list product-card product-price .compare-at-price {
+      font-size: 1.25rem;
+    }
+
+    .section-resource-list .shopco-view-all-button {
+      width: 100%;
+    }
+  }
+{% endstylesheet %}

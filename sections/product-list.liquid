@@ -5,6 +5,7 @@
   if section.settings.background_color != blank
     render 'contrast-override', background_color: section.settings.background_color, section_id: section.id
   endif
+  render 'shopco-product-card-styles'
 %}
 
 <div
@@ -77,6 +78,14 @@
     content_type: 'products',
     test_id: 'resource-list-grid'
   %}
+
+  {% if section.settings.collection != blank and section.settings.collection.products_count > 0 %}
+    <div class="shopco-product-list__footer">
+      <a href="{{ section.settings.collection.url }}" class="shopco-view-all-button">
+        {{ 'actions.view_all' | t }}
+      </a>
+    </div>
+  {% endif %}
 
   <div
     class="section-resource-list__content"

@@ -1,12 +1,18 @@
 /**
- * Full-bleed testimonials carousel with partial card peek and edge blur.
+ * Full-bleed testimonials carousel with partial card peek, edge blur, and infinite loop.
  */
 class TestimonialsCarousel extends HTMLElement {
   /** @type {number} */
-  #index = 0;
+  #index = 1;
+
+  /** @type {number} */
+  #realCount = 0;
 
   /** @type {number} */
   #gap = 20;
+
+  /** @type {boolean} */
+  #isAnimating = false;
 
   /** @type {ResizeObserver | null} */
   #resizeObserver = null;
@@ -29,9 +35,13 @@ class TestimonialsCarousel extends HTMLElement {
   connectedCallback() {
     this.#viewport = this.querySelector('[data-viewport]');
     this.#track = this.querySelector('[data-track]');
-    this.#cards = [...this.querySelectorAll('[data-card]')];
 
-    if (!this.#viewport || !this.#track || this.#cards.length === 0) return;
+    if (!this.#viewport || !this.#track) return;
+
+    const realCards = [...this.#track.querySelectorAll('[data-card]:not([data-clone])')];
+    if (realCards.length === 0) return;
+
+    this.#setupClones(realCards);
 
     const section = this.closest('.testimonials-carousel-section');
     this.#gap = Number.parseInt(this.dataset.gap || '20', 10);
@@ -58,7 +68,49 @@ class TestimonialsCarousel extends HTMLElement {
     this.#track?.removeEventListener('transitionend', this.#handleTransitionEnd);
   }
 
-  #handleTransitionEnd = () => {
+  /**
+   * @param {HTMLElement[]} realCards
+   */
+  #setupClones(realCards) {
+    if (this.dataset.clonesReady === 'true') return;
+
+    const first = realCards[0];
+    const last = realCards[realCards.length - 1];
+
+    const cloneStart = /** @type {HTMLElement} */ (last.cloneNode(true));
+    cloneStart.dataset.clone = 'start';
+    cloneStart.setAttribute('aria-hidden', 'true');
+    cloneStart.removeAttribute('data-shopify-editor-block');
+
+    const cloneEnd = /** @type {HTMLElement} */ (first.cloneNode(true));
+    cloneEnd.dataset.clone = 'end';
+    cloneEnd.setAttribute('aria-hidden', 'true');
+    cloneEnd.removeAttribute('data-shopify-editor-block');
+
+    this.#track.insertBefore(cloneStart, first);
+    this.#track.appendChild(cloneEnd);
+
+    this.#realCount = realCards.length;
+    this.#index = 1;
+    this.#cards = [...this.#track.querySelectorAll('[data-card]')];
+    this.dataset.clonesReady = 'true';
+  }
+
+  #handleTransitionEnd = (event) => {
+    if (event.propertyName !== 'transform' || !(event.target instanceof HTMLElement) || event.target !== this.#track) {
+      return;
+    }
+
+    this.#isAnimating = false;
+
+    if (this.#index === 0) {
+      this.#index = this.#realCount;
+      this.#applyTransform(false);
+    } else if (this.#index === this.#realCount + 1) {
+      this.#index = 1;
+      this.#applyTransform(false);
+    }
+
     this.#updateCardEffects();
   };
 
@@ -106,37 +158,56 @@ class TestimonialsCarousel extends HTMLElement {
     return 3;
   }
 
-  /** @returns {number} */
-  #maxIndex() {
-    return Math.max(0, this.#cards.length - this.#cardsPerView());
-  }
-
   /** @param {number} direction */
   #go(direction) {
-    this.#index = Math.max(0, Math.min(this.#maxIndex(), this.#index + direction));
+    if (this.#isAnimating) return;
+
+    this.#index += direction;
     this.#applyTransform(true);
-    this.#updateButtons();
     this.#updateCardEffects();
+  }
+
+  /** @returns {number} */
+  #viewportContentWidth() {
+    if (!this.#viewport) return 0;
+
+    const style = getComputedStyle(this.#viewport);
+    const padding = Number.parseFloat(style.paddingLeft) + Number.parseFloat(style.paddingRight);
+
+    return this.#viewport.clientWidth - padding;
   }
 
   #layout() {
     if (!this.#viewport || !this.#track) return;
 
     const perView = this.#cardsPerView();
-    const viewportWidth = this.#viewport.clientWidth;
+    const viewportWidth = this.#viewportContentWidth();
     const gap = this.#gap;
-    const cardWidth = (viewportWidth - gap * perView) / (perView + 1);
-    const peek = cardWidth * 0.5;
+    const isMobileSingle = perView === 1;
+    let cardWidth;
+    let peek;
+
+    if (isMobileSingle) {
+      cardWidth = viewportWidth;
+      peek = 0;
+    } else {
+      cardWidth = (viewportWidth - gap * perView) / (perView + 1);
+      peek = cardWidth * 0.5;
+    }
 
     this.style.setProperty('--tc-card-width', `${cardWidth}px`);
     this.style.setProperty('--tc-gap', `${gap}px`);
     this.style.setProperty('--tc-peek', `${peek}px`);
+    this.toggleAttribute('data-mobile-single', isMobileSingle);
 
-    this.#index = Math.max(0, Math.min(this.#maxIndex(), this.#index));
+    if (this.#index < 1) {
+      this.#index = 1;
+    } else if (this.#index > this.#realCount) {
+      this.#index = this.#realCount;
+    }
 
-    this.#track.style.paddingInlineEnd = `${peek}px`;
+    this.#track.style.paddingInlineEnd = isMobileSingle ? '0' : `${peek}px`;
     this.#applyTransform(false);
-    this.#updateButtons();
     this.#updateCardEffects();
   }
 
@@ -146,29 +217,28 @@ class TestimonialsCarousel extends HTMLElement {
 
     const gap = this.#gap;
     const cardWidth = Number.parseFloat(getComputedStyle(this).getPropertyValue('--tc-card-width')) || 0;
-    const peek = cardWidth * 0.5;
+    const peek = Number.parseFloat(getComputedStyle(this).getPropertyValue('--tc-peek')) || 0;
     const translate = peek - this.#index * (cardWidth + gap);
 
-    this.#track.style.transition = animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const shouldAnimate = animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    this.#track.style.transition = shouldAnimate
       ? 'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)'
       : 'none';
     this.#track.style.transform = `translate3d(${translate}px, 0, 0)`;
-  }
-
-  #updateButtons() {
-    if (this.#prev) {
-      this.#prev.disabled = this.#index <= 0;
-      this.#prev.setAttribute('aria-disabled', String(this.#index <= 0));
-    }
-
-    if (this.#next) {
-      this.#next.disabled = this.#index >= this.#maxIndex();
-      this.#next.setAttribute('aria-disabled', String(this.#index >= this.#maxIndex()));
-    }
+    this.#isAnimating = shouldAnimate;
   }
 
   #updateCardEffects() {
     if (!this.#viewport) return;
+
+    if (this.hasAttribute('data-mobile-single')) {
+      for (const card of this.#cards) {
+        card.style.filter = '';
+        card.style.opacity = '';
+      }
+      return;
+    }
 
     const viewportRect = this.#viewport.getBoundingClientRect();
 
