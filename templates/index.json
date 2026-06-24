@@ -58,7 +58,7 @@
             "background_color": "#00000026",
             "corner_radius": 0,
             "padding-block-start": 0,
-            "padding-block-end": 16,
+            "padding-block-end": 0,
             "padding-inline-start": 0,
             "padding-inline-end": 0
           },
@@ -117,7 +117,7 @@
             "link": "",
             "open_in_new_tab": false,
             "placeholder": "",
-            "padding-block-start": 24,
+            "padding-block-start": 0,
             "padding-block-end": 0,
             "padding-inline-start": 0,
             "padding-inline-end": 0
@@ -449,7 +449,7 @@
         "gradient_direction": "to bottom",
         "blurred_reflection": false,
         "reflection_opacity": 75,
-        "padding-block-start": 24,
+        "padding-block-start": 0,
         "padding-block-end": 0
       }
     },
@@ -589,6 +589,8 @@
         "display_mode": "static",
         "movement_direction": "normal",
         "background_color": "#000000",
+        "image_max_height": 28,
+        "image_max_height_mobile": 23,
         "padding-block-start": 28,
         "padding-block-end": 28,
         "gap_between_elements": 48
@@ -1232,10 +1234,10 @@
   "order": [
     "hero_jVaWmY",
     "brand_logos_marquee",
-    "browse_by_style",
     "product_list_fa6P9H",
     "divider_rNLcpd",
     "product_list_iadMF3",
+    "browse_by_style",
     "testimonials_carousel"
   ]
 }

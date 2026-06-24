@@ -194,10 +194,18 @@
     text-transform: uppercase;
     font-family: var(--font-heading--family);
     font-weight: var(--font-heading--weight);
-    font-size: clamp(1.5rem, 4vw, 2.25rem);
-    line-height: 1.1;
     letter-spacing: 0;
     color: var(--bbs-heading-color);
+  }
+
+  @media screen and (max-width: 749px) {
+    .browse-by-style__heading {
+      margin-inline: auto;
+      max-width: 15.375rem;
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 2.25rem;
+    }
   }
 
   .browse-by-style__rows {
@@ -344,6 +352,9 @@
     }
 
     .browse-by-style__heading {
+      max-width: none;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.1;
       margin-bottom: 2.5rem;
     }
 
