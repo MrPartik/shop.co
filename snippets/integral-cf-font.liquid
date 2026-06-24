@@ -1,0 +1,51 @@
+{%- doc -%}
+  Loads Integral CF for theme headings.
+
+  Upload your licensed .woff2 in Theme settings → Typography → Integral CF font file,
+  or add assets/integral-cf-bold.woff2 to the theme.
+{%- enddoc -%}
+
+{% liquid
+  assign integral_cf_url = blank
+  assign integral_cf_format = 'woff2'
+  assign integral_cf_mime = 'font/woff2'
+
+  if settings.integral_cf_font != blank
+    assign integral_cf_url = settings.integral_cf_font | file_url
+    assign integral_cf_ext = settings.integral_cf_font | split: '.' | last | downcase
+    case integral_cf_ext
+      when 'woff'
+        assign integral_cf_format = 'woff'
+        assign integral_cf_mime = 'font/woff'
+      when 'otf'
+        assign integral_cf_format = 'opentype'
+        assign integral_cf_mime = 'font/otf'
+      when 'ttf'
+        assign integral_cf_format = 'truetype'
+        assign integral_cf_mime = 'font/ttf'
+    endcase
+  else
+    assign integral_cf_url = 'integral-cf-bold.woff2' | asset_url
+  endif
+%}
+
+{% if settings.use_integral_cf_heading %}
+  {% style %}
+    @font-face {
+      font-family: 'Integral CF';
+      src: url('{{ integral_cf_url }}') format('{{ integral_cf_format }}');
+      font-weight: 700 900;
+      font-style: normal;
+      font-display: swap;
+    }
+  {% endstyle %}
+
+  <link
+    rel="preload"
+    href="{{ integral_cf_url }}"
+    as="font"
+    type="{{ integral_cf_mime }}"
+    crossorigin
+    fetchpriority="low"
+  >
+{% endif %}
