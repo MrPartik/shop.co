@@ -599,6 +599,125 @@
         "gap_between_elements": 48
       }
     },
+    "browse_by_style": {
+      "type": "browse-by-style",
+      "blocks": {
+        "style_casual": {
+          "type": "style_card",
+          "settings": {
+            "title": "Casual",
+            "card_width": "narrow",
+            "collection": "",
+            "link": "",
+            "open_in_new_tab": false,
+            "text_position": "top-left",
+            "text_offset": 24,
+            "text_color": "#000000",
+            "text_backdrop": false,
+            "text_backdrop_color": "#ffffff",
+            "text_backdrop_opacity": 85,
+            "text_backdrop_radius": 8,
+            "text_backdrop_padding_vertical": 6,
+            "text_backdrop_padding_horizontal": 12,
+            "toggle_image_overlay": false,
+            "image_overlay_color": "#000000",
+            "image_overlay_opacity": 20
+          }
+        },
+        "style_formal": {
+          "type": "style_card",
+          "settings": {
+            "title": "Formal",
+            "card_width": "wide",
+            "collection": "",
+            "link": "",
+            "open_in_new_tab": false,
+            "text_position": "top-left",
+            "text_offset": 24,
+            "text_color": "#000000",
+            "text_backdrop": false,
+            "text_backdrop_color": "#ffffff",
+            "text_backdrop_opacity": 85,
+            "text_backdrop_radius": 8,
+            "text_backdrop_padding_vertical": 6,
+            "text_backdrop_padding_horizontal": 12,
+            "toggle_image_overlay": false,
+            "image_overlay_color": "#000000",
+            "image_overlay_opacity": 20
+          }
+        },
+        "style_party": {
+          "type": "style_card",
+          "settings": {
+            "title": "Party",
+            "card_width": "wide",
+            "collection": "",
+            "link": "",
+            "open_in_new_tab": false,
+            "text_position": "top-left",
+            "text_offset": 24,
+            "text_color": "#000000",
+            "text_backdrop": false,
+            "text_backdrop_color": "#ffffff",
+            "text_backdrop_opacity": 85,
+            "text_backdrop_radius": 8,
+            "text_backdrop_padding_vertical": 6,
+            "text_backdrop_padding_horizontal": 12,
+            "toggle_image_overlay": false,
+            "image_overlay_color": "#000000",
+            "image_overlay_opacity": 20
+          }
+        },
+        "style_gym": {
+          "type": "style_card",
+          "settings": {
+            "title": "Gym",
+            "card_width": "narrow",
+            "collection": "",
+            "link": "",
+            "open_in_new_tab": false,
+            "text_position": "top-left",
+            "text_offset": 24,
+            "text_color": "#000000",
+            "text_backdrop": false,
+            "text_backdrop_color": "#ffffff",
+            "text_backdrop_opacity": 85,
+            "text_backdrop_radius": 8,
+            "text_backdrop_padding_vertical": 6,
+            "text_backdrop_padding_horizontal": 12,
+            "toggle_image_overlay": false,
+            "image_overlay_color": "#000000",
+            "image_overlay_opacity": 20
+          }
+        }
+      },
+      "block_order": [
+        "style_casual",
+        "style_formal",
+        "style_party",
+        "style_gym"
+      ],
+      "name": "Browse by style",
+      "settings": {
+        "heading": "BROWSE BY DRESS STYLE",
+        "heading_color": "#000000",
+        "container_background": "#f0f0f0",
+        "container_border_radius": 40,
+        "container_border_radius_mobile": 24,
+        "container_padding": 64,
+        "container_padding_mobile": 24,
+        "card_border_radius": 20,
+        "card_gap": 20,
+        "card_min_height": 290,
+        "card_min_height_mobile": 200,
+        "narrow_column_ratio": 2,
+        "wide_column_ratio": 3,
+        "section_width": "page-width",
+        "background_color": "#ffffff",
+        "padding-block-start": 48,
+        "padding-block-end": 48
+      }
+    },
     "product_list_fa6P9H": {
       "type": "product-list",
       "blocks": {
@@ -800,6 +919,89 @@
         "horizontal_alignment": "flex-start",
         "gap": 28,
         "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 48,
+        "padding-block-end": 48
+      }
+    },
+    "testimonials_carousel": {
+      "type": "testimonials-carousel",
+      "blocks": {
+        "testimonial_sarah": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "name": "Sarah M.",
+            "show_verified_badge": true,
+            "quote": "I'm blown away by the quality and style of the clothes I received from Shop.co. From casual wear to elegant dresses, every piece I've bought has exceeded my expectations."
+          }
+        },
+        "testimonial_alex": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "name": "Alex K.",
+            "show_verified_badge": true,
+            "quote": "Finding clothes that align with my personal style used to be a challenge until I discovered Shop.co. The range of options they offer is truly remarkable, catering to a variety of tastes and occasions."
+          }
+        },
+        "testimonial_james": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "name": "James L.",
+            "show_verified_badge": true,
+            "quote": "As someone who's always on the lookout for unique fashion pieces, I'm thrilled to have stumbled upon Shop.co. The selection of clothes is not only diverse but also on-point with the latest trends."
+          }
+        },
+        "testimonial_megan": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "name": "Megan W.",
+            "show_verified_badge": true,
+            "quote": "Shop.co has become my go-to for stylish outfits. Fast shipping, great quality, and the fit is always spot on."
+          }
+        },
+        "testimonial_olivia": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "name": "Olivia P.",
+            "show_verified_badge": true,
+            "quote": "I love how easy it is to find pieces that match my style. The website is clean and the collections feel curated."
+          }
+        },
+        "testimonial_ethan": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "name": "Ethan R.",
+            "show_verified_badge": true,
+            "quote": "Excellent customer service and beautiful products. I've recommended Shop.co to all my friends."
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_sarah",
+        "testimonial_alex",
+        "testimonial_james",
+        "testimonial_megan",
+        "testimonial_olivia",
+        "testimonial_ethan"
+      ],
+      "name": "Testimonials carousel",
+      "settings": {
+        "heading": "OUR HAPPY CUSTOMERS",
+        "heading_color": "#000000",
+        "header_padding_inline": 40,
+        "card_gap": 20,
+        "card_border_radius": 20,
+        "card_border_color": "#0000001a",
+        "star_color": "#ffc633",
+        "name_color": "#000000",
+        "quote_color": "#0000008c",
+        "verified_badge_color": "#01ab31",
+        "background_color": "#ffffff",
         "padding-block-start": 48,
         "padding-block-end": 48
       }
@@ -1028,7 +1230,9 @@
   "order": [
     "hero_jVaWmY",
     "brand_logos_marquee",
+    "browse_by_style",
     "product_list_fa6P9H",
+    "testimonials_carousel",
     "divider_rNLcpd",
     "product_list_iadMF3"
   ]

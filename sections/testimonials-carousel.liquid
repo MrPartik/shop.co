@@ -1,0 +1,496 @@
+<script
+  src="{{ 'testimonials-carousel.js' | asset_url }}"
+  type="module"
+  fetchpriority="low"
+></script>
+
+{% liquid
+  if section.settings.background_color != blank
+    render 'contrast-override', background_color: section.settings.background_color, section_id: section.id
+  endif
+%}
+
+<div
+  class="section-background{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"
+></div>
+
+<div
+  class="section section--full-width spacing-style testimonials-carousel-section{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"
+  style="{% render 'spacing-style', settings: section.settings %}"
+>
+  <div
+    class="testimonials-carousel__header"
+    style="
+      --tc-heading-color: {{ section.settings.heading_color }};
+      --tc-header-padding: {{ section.settings.header_padding_inline }}px;
+    "
+  >
+    {% if section.settings.heading != blank %}
+      <h2 class="testimonials-carousel__heading">{{ section.settings.heading | escape }}</h2>
+    {% endif %}
+
+    <div class="testimonials-carousel__nav">
+      <button
+        type="button"
+        class="testimonials-carousel__arrow testimonials-carousel__arrow--prev"
+        data-carousel-prev
+        aria-label="{{ 'accessibility.previous' | t | default: 'Previous' }}"
+      >
+        <span class="svg-wrapper testimonials-carousel__arrow-icon testimonials-carousel__arrow-icon--prev">
+          {{- 'icon-arrow.svg' | inline_asset_content -}}
+        </span>
+      </button>
+      <button
+        type="button"
+        class="testimonials-carousel__arrow testimonials-carousel__arrow--next"
+        data-carousel-next
+        aria-label="{{ 'accessibility.next' | t | default: 'Next' }}"
+      >
+        <span class="svg-wrapper testimonials-carousel__arrow-icon">
+          {{- 'icon-arrow.svg' | inline_asset_content -}}
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <testimonials-carousel
+    class="testimonials-carousel"
+    data-gap="{{ section.settings.card_gap }}"
+    style="
+      --tc-card-radius: {{ section.settings.card_border_radius }}px;
+      --tc-card-border: {{ section.settings.card_border_color }};
+      --tc-star-color: {{ section.settings.star_color }};
+      --tc-verified-color: {{ section.settings.verified_badge_color }};
+      --tc-quote-color: {{ section.settings.quote_color }};
+      --tc-name-color: {{ section.settings.name_color }};
+    "
+  >
+    <div class="testimonials-carousel__viewport" data-viewport>
+      <div class="testimonials-carousel__edge testimonials-carousel__edge--left" aria-hidden="true"></div>
+      <div class="testimonials-carousel__track" data-track>
+        {% for block in section.blocks %}
+          <article
+            class="testimonials-carousel__card"
+            data-card
+            {{ block.shopify_attributes }}
+          >
+            <div class="testimonials-carousel__stars" aria-label="{{ block.settings.rating }} out of 5 stars">
+              {% assign rating = block.settings.rating | times: 1 %}
+              {% for i in (1..5) %}
+                <span class="testimonials-carousel__star{% if i > rating %} testimonials-carousel__star--empty{% endif %}">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M10 1.5l2.47 5.01 5.53.8-4 3.9.94 5.5L10 14.77l-4.94 2.6.94-5.5-4-3.9 5.53-.8L10 1.5z" fill="currentColor"/>
+                  </svg>
+                </span>
+              {% endfor %}
+            </div>
+
+            <div class="testimonials-carousel__author">
+              <span class="testimonials-carousel__name">{{ block.settings.name | escape }}</span>
+              {% if block.settings.show_verified_badge %}
+                <span class="testimonials-carousel__verified" aria-label="{{ 'Verified customer' | escape }}">
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                    <circle cx="6" cy="6" r="6" fill="currentColor"/>
+                    <path d="M3.5 6.1l1.6 1.6 3.4-3.5" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              {% endif %}
+            </div>
+
+            {% if block.settings.quote != blank %}
+              <blockquote class="testimonials-carousel__quote">
+                <p>&ldquo;{{ block.settings.quote | escape }}&rdquo;</p>
+              </blockquote>
+            {% endif %}
+          </article>
+        {% endfor %}
+      </div>
+      <div class="testimonials-carousel__edge testimonials-carousel__edge--right" aria-hidden="true"></div>
+    </div>
+  </testimonials-carousel>
+</div>
+
+{% stylesheet %}
+  .testimonials-carousel-section {
+    overflow: hidden;
+  }
+
+  .testimonials-carousel__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-inline: max(var(--tc-header-padding), var(--page-margin));
+    margin-bottom: 1.5rem;
+  }
+
+  .testimonials-carousel__heading {
+    margin: 0;
+    font-family: var(--font-heading--family);
+    font-weight: var(--font-heading--weight);
+    font-size: clamp(1.75rem, 4vw, 3rem);
+    line-height: 1.1;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    color: var(--tc-heading-color);
+  }
+
+  .testimonials-carousel__nav {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+  }
+
+  .testimonials-carousel__arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 1px solid rgb(0 0 0 / 0.12);
+    border-radius: 50%;
+    background: transparent;
+    color: #000;
+    cursor: pointer;
+    transition: opacity 0.2s ease, border-color 0.2s ease;
+  }
+
+  .testimonials-carousel__arrow:hover:not(:disabled) {
+    border-color: rgb(0 0 0 / 0.35);
+  }
+
+  .testimonials-carousel__arrow:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  .testimonials-carousel__arrow-icon {
+    display: flex;
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  .testimonials-carousel__arrow-icon--prev {
+    transform: rotate(180deg);
+  }
+
+  .testimonials-carousel {
+    display: block;
+    width: 100%;
+  }
+
+  .testimonials-carousel__viewport {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .testimonials-carousel__track {
+    display: flex;
+    gap: var(--tc-gap, 20px);
+    will-change: transform;
+  }
+
+  .testimonials-carousel__card {
+    flex: 0 0 var(--tc-card-width, 300px);
+    min-width: 0;
+    margin: 0;
+    padding: 1.5rem;
+    border: 1px solid var(--tc-card-border, rgb(0 0 0 / 0.1));
+    border-radius: var(--tc-card-radius, 20px);
+    background: #fff;
+    box-sizing: border-box;
+    transition: filter 0.35s ease, opacity 0.35s ease;
+  }
+
+  .testimonials-carousel__stars {
+    display: flex;
+    gap: 0.125rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .testimonials-carousel__star {
+    display: flex;
+    color: var(--tc-star-color, #ffc633);
+  }
+
+  .testimonials-carousel__star--empty {
+    color: rgb(0 0 0 / 0.12);
+  }
+
+  .testimonials-carousel__author {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    margin-bottom: 0.625rem;
+  }
+
+  .testimonials-carousel__name {
+    font-family: var(--font-body--family);
+    font-weight: 700;
+    font-size: 1.125rem;
+    line-height: 1.3;
+    color: var(--tc-name-color, #000);
+  }
+
+  .testimonials-carousel__verified {
+    display: inline-flex;
+    color: var(--tc-verified-color, #01ab31);
+    line-height: 0;
+  }
+
+  .testimonials-carousel__quote {
+    margin: 0;
+  }
+
+  .testimonials-carousel__quote p {
+    margin: 0;
+    font-family: var(--font-body--family);
+    font-size: 1rem;
+    line-height: 1.55;
+    color: var(--tc-quote-color, rgb(0 0 0 / 0.55));
+  }
+
+  .testimonials-carousel__edge {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: var(--tc-peek, 10%);
+    z-index: 2;
+    pointer-events: none;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .testimonials-carousel__edge--left {
+    left: 0;
+    mask-image: linear-gradient(to right, #000 15%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, #000 15%, transparent 100%);
+  }
+
+  .testimonials-carousel__edge--right {
+    right: 0;
+    mask-image: linear-gradient(to left, #000 15%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to left, #000 15%, transparent 100%);
+  }
+
+  @media screen and (min-width: 750px) {
+    .testimonials-carousel__header {
+      margin-bottom: 2.5rem;
+    }
+
+    .testimonials-carousel__card {
+      padding: 2rem;
+    }
+
+    .testimonials-carousel__quote p {
+      font-size: 1.0625rem;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Testimonials carousel",
+  "tag": "section",
+  "class": "testimonials-carousel-wrapper",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "OUR HAPPY CUSTOMERS"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "header_padding_inline",
+      "label": "Header side padding",
+      "min": 16,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "header",
+      "content": "Cards"
+    },
+    {
+      "type": "range",
+      "id": "card_gap",
+      "label": "Gap between cards",
+      "min": 8,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "card_border_radius",
+      "label": "Card border radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "color",
+      "id": "card_border_color",
+      "label": "Card border color",
+      "default": "#0000001a"
+    },
+    {
+      "type": "color",
+      "id": "star_color",
+      "label": "Star color",
+      "default": "#ffc633"
+    },
+    {
+      "type": "color",
+      "id": "name_color",
+      "label": "Name color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "quote_color",
+      "label": "Quote color",
+      "default": "#0000008c"
+    },
+    {
+      "type": "color",
+      "id": "verified_badge_color",
+      "label": "Verified badge color",
+      "default": "#01ab31"
+    },
+    {
+      "type": "header",
+      "content": "Section"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "Top padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "Star rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Customer name",
+          "default": "Sarah M."
+        },
+        {
+          "type": "checkbox",
+          "id": "show_verified_badge",
+          "label": "Show verified badge",
+          "default": true
+        },
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Quote",
+          "default": "I'm blown away by the quality and style of the clothes I received from Shop.co. From casual wear to elegant dresses, every piece I've bought has exceeded my expectations."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonials carousel",
+      "category": "Text",
+      "blocks": [
+        {
+          "type": "testimonial",
+          "settings": {
+            "name": "Sarah M.",
+            "quote": "I'm blown away by the quality and style of the clothes I received from Shop.co. From casual wear to elegant dresses, every piece I've bought has exceeded my expectations."
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "name": "Alex K.",
+            "quote": "Finding clothes that align with my personal style used to be a challenge until I discovered Shop.co. The range of options they offer is truly remarkable, catering to a variety of tastes and occasions."
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "name": "James L.",
+            "quote": "As someone who's always on the lookout for unique fashion pieces, I'm thrilled to have stumbled upon Shop.co. The selection of clothes is not only diverse but also on-point with the latest trends."
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "name": "Megan W.",
+            "quote": "Shop.co has become my go-to for stylish outfits. Fast shipping, great quality, and the fit is always spot on."
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "name": "Olivia P.",
+            "quote": "I love how easy it is to find pieces that match my style. The website is clean and the collections feel curated."
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "name": "Ethan R.",
+            "quote": "Excellent customer service and beautiful products. I've recommended Shop.co to all my friends."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
