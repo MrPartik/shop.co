@@ -1,0 +1,87 @@
+
+{% liquid
+  assign tabs_block_id = block.id
+  assign panel_index = 0
+  assign matched_index = 0
+  assign default_tab_index = 0
+
+  for section_block in section.blocks
+    if section_block.type == 'product-tabs'
+      assign default_tab_index = section_block.settings.default_tab_index | default: 0
+      assign tabs_block_id = section_block.id
+      assign panel_index = 0
+      for panel_block in section_block.blocks
+        if panel_block.type == '_product-tab-panel'
+          if panel_block.id == block.id
+            assign matched_index = panel_index
+          endif
+          assign panel_index = panel_index | plus: 1
+        endif
+      endfor
+    endif
+  endfor
+
+  assign is_active = false
+  if matched_index == default_tab_index
+    assign is_active = true
+  endif
+%}
+
+<div
+  class="shopco-product-tabs__panel{% if is_active %} is-active{% endif %}"
+  role="tabpanel"
+  id="Panel-{{ block.id }}-{{ tabs_block_id }}"
+  aria-labelledby="Tab-{{ block.id }}-{{ tabs_block_id }}"
+  {% unless is_active %}
+    hidden
+  {% endunless %}
+  ref="panels[]"
+  {{ block.shopify_attributes }}
+>
+  <div class="shopco-product-tabs__panel-inner">
+    {% content_for 'blocks' %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Tab panel",
+  "tag": null,
+  "blocks": [
+    {
+      "type": "@theme"
+    },
+    {
+      "type": "@app"
+    },
+    {
+      "type": "text"
+    },
+    {
+      "type": "product-description"
+    },
+    {
+      "type": "accordion"
+    },
+    {
+      "type": "group"
+    },
+    {
+      "type": "_divider"
+    }
+  ],
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Tab label",
+      "default": "Tab"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Tab panel"
+    }
+  ]
+}
+{% endschema %}

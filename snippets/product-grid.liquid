@@ -7,6 +7,9 @@
   @param {string} [title] - Header of the collection or search results
   @param {string} children - List or grid of product cards
   @param {boolean} [enable_infinite_scroll] - Whether to enable infinite scroll (default: true)
+  @param {number} [results_range_start] - First product index on the current page
+  @param {number} [results_range_end] - Last product index on the current page
+  @param {number} [results_total] - Total products in the collection
 {%- enddoc -%}
 
 {%- liquid
@@ -123,6 +126,13 @@
       {% if title %}
         <h4 class="main-collection-grid__title">{{ title }}</h4>
       {% endif %}
+
+      {% if results_range_start != blank and results_total != blank %}
+        <p class="shopco-collection-results-meta">
+          Showing {{ results_range_start }}-{{ results_range_end }} of {{ results_total }} Products
+        </p>
+      {% endif %}
+
       <ul
         class="product-grid product-grid--{{ section.id }} product-grid--{{ section.settings.layout_type }} {% if section.settings.mobile_product_card_size == 'large' %} product-grid-mobile--large{% endif %}"
         data-testid="product-grid"

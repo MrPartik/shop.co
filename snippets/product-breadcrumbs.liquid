@@ -1,0 +1,33 @@
+{%- doc -%}
+  Product page breadcrumb trail.
+
+  @param {product} product - The product object
+{%- enddoc -%}
+
+{% liquid
+  assign breadcrumb_collection = collection
+  if breadcrumb_collection == blank and product.collections.size > 0
+    assign breadcrumb_collection = product.collections.first
+  endif
+%}
+
+<nav class="shopco-product-breadcrumbs" aria-label="{{ 'accessibility.breadcrumb' | t | default: 'Breadcrumb' }}">
+  <ol class="shopco-product-breadcrumbs__list">
+    <li class="shopco-product-breadcrumbs__item">
+      <a class="shopco-product-breadcrumbs__link" href="{{ routes.root_url }}">Home</a>
+    </li>
+    {% if breadcrumb_collection != blank %}
+      <li class="shopco-product-breadcrumbs__separator" aria-hidden="true">&gt;</li>
+      <li class="shopco-product-breadcrumbs__item">
+        <span class="shopco-product-breadcrumbs__current" aria-current="page">
+          {{- breadcrumb_collection.title | escape -}}
+        </span>
+      </li>
+    {% else %}
+      <li class="shopco-product-breadcrumbs__separator" aria-hidden="true">&gt;</li>
+      <li class="shopco-product-breadcrumbs__item">
+        <span class="shopco-product-breadcrumbs__current" aria-current="page">{{ product.title | escape }}</span>
+      </li>
+    {% endif %}
+  </ol>
+</nav>

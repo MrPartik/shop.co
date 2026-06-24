@@ -1,0 +1,17 @@
+{%- doc -%}
+  Collection page breadcrumb trail.
+
+  @param {collection} collection - The collection object
+{%- enddoc -%}
+
+<nav class="shopco-collection-breadcrumbs" aria-label="{{ 'accessibility.breadcrumb' | t | default: 'Breadcrumb' }}">
+  <ol class="shopco-collection-breadcrumbs__list">
+    <li class="shopco-collection-breadcrumbs__item">
+      <a class="shopco-collection-breadcrumbs__link" href="{{ routes.root_url }}">Home</a>
+    </li>
+    <li class="shopco-collection-breadcrumbs__separator" aria-hidden="true">&gt;</li>
+    <li class="shopco-collection-breadcrumbs__item">
+      <span class="shopco-collection-breadcrumbs__current" aria-current="page">{{ collection.title | escape }}</span>
+    </li>
+  </ol>
+</nav>

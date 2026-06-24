@@ -35,7 +35,7 @@
 {% # theme-check-disable-next-line UnknownFilter %}
 <collection-component view-event-payload="{{ collection | standard_event_data: 'view' | escape }}">
   <results-list
-    class="section product-grid-container{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"
+    class="section product-grid-container shopco-collection-page{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"
     style="--padding-block-start: {{ section.settings.padding-block-start }}px; --padding-block-end: {{ section.settings.padding-block-end }}px;"
     section-id="{{ section.id }}"
     infinite-scroll="{{ section.settings.enable_infinite_scroll }}"
@@ -59,6 +59,13 @@
       {% endif %}
 
       {% paginate collection.products by products_per_page %}
+        {% liquid
+          assign range_start = paginate.current_offset | plus: 1
+          assign range_end = paginate.current_offset | plus: paginate.page_size
+          if range_end > paginate.items
+            assign range_end = paginate.items
+          endif
+        %}
         {% capture children %}
           {% for product in collection.products %}
             <li
@@ -83,12 +90,17 @@
           children: children,
           products: collection.products,
           paginate: paginate,
-          enable_infinite_scroll: section.settings.enable_infinite_scroll
+          enable_infinite_scroll: section.settings.enable_infinite_scroll,
+          results_range_start: range_start,
+          results_range_end: range_end,
+          results_total: paginate.items
         %}
       {% endpaginate %}
     </div>
   </results-list>
 </collection-component>
+
+{% render 'shopco-collection-page-styles' %}
 
 {% schema %}
 {

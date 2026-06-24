@@ -1,0 +1,99 @@
+<script
+  src="{{ 'product-tabs.js' | asset_url }}"
+  type="module"
+  fetchpriority="low"
+></script>
+
+<div
+  class="shopco-product-tabs-block spacing-style"
+  style="{% render 'spacing-style', settings: block.settings %}"
+  {{ block.shopify_attributes }}
+>
+  <product-tabs-component
+    class="shopco-product-tabs"
+    data-default-tab="{{ block.settings.default_tab_index }}"
+  >
+    <div
+      class="shopco-product-tabs__tablist"
+      role="tablist"
+      aria-label="Product information"
+    >
+      {% for child_block in block.blocks %}
+        {% if child_block.type == '_product-tab-panel' %}
+          <button
+            type="button"
+            class="shopco-product-tabs__tab"
+            role="tab"
+            id="Tab-{{ child_block.id }}-{{ block.id }}"
+            aria-controls="Panel-{{ child_block.id }}-{{ block.id }}"
+            aria-selected="{% if forloop.index0 == block.settings.default_tab_index %}true{% else %}false{% endif %}"
+            tabindex="{% if forloop.index0 == block.settings.default_tab_index %}0{% else %}-1{% endif %}"
+            ref="tabs[]"
+          >
+            {{ child_block.settings.heading | escape }}
+          </button>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <div class="shopco-product-tabs__panels">
+      {% content_for 'blocks' %}
+    </div>
+  </product-tabs-component>
+</div>
+
+{% schema %}
+{
+  "name": "Product tabs",
+  "tag": null,
+  "blocks": [
+    {
+      "type": "_product-tab-panel"
+    },
+    {
+      "type": "@app"
+    }
+  ],
+  "settings": [
+    {
+      "type": "range",
+      "id": "default_tab_index",
+      "label": "Default active tab",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "default": 0,
+      "info": "0 is the first tab, 1 is the second, and so on."
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "Top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "Bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 48
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product tabs"
+    }
+  ]
+}
+{% endschema %}

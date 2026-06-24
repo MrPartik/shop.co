@@ -1,0 +1,15 @@
+{%- doc -%}
+  Cart page breadcrumb trail.
+{%- enddoc -%}
+
+<nav class="shopco-cart-breadcrumbs" aria-label="{{ 'accessibility.breadcrumb' | t | default: 'Breadcrumb' }}">
+  <ol class="shopco-cart-breadcrumbs__list">
+    <li class="shopco-cart-breadcrumbs__item">
+      <a class="shopco-cart-breadcrumbs__link" href="{{ routes.root_url }}">Home</a>
+    </li>
+    <li class="shopco-cart-breadcrumbs__separator" aria-hidden="true">&gt;</li>
+    <li class="shopco-cart-breadcrumbs__item">
+      <span class="shopco-cart-breadcrumbs__current" aria-current="page">{{ 'content.cart_title' | t }}</span>
+    </li>
+  </ol>
+</nav>

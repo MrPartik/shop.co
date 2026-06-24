@@ -1,0 +1,450 @@
+{% stylesheet %}
+  .shopco-cart-page .cart-page__breadcrumbs {
+    grid-column: 1 / -1;
+    margin-block-end: 0.5rem;
+  }
+
+  .shopco-cart-breadcrumbs__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.375rem 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .shopco-cart-breadcrumbs__link,
+  .shopco-cart-breadcrumbs__current,
+  .shopco-cart-breadcrumbs__separator {
+    font-family: var(--font-body--family);
+    font-size: 0.875rem;
+    line-height: 1.35;
+    color: rgb(var(--color-foreground-rgb) / 0.6);
+  }
+
+  .shopco-cart-breadcrumbs__link {
+    text-decoration: none;
+  }
+
+  .shopco-cart-breadcrumbs__link:hover {
+    color: var(--color-foreground);
+  }
+
+  .shopco-cart-page .cart-title h1 {
+    font-family: var(--font-heading--family);
+    font-weight: 700;
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.05;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    color: #000000;
+  }
+
+  @media screen and (min-width: 750px) {
+    .shopco-cart-page {
+      grid-template-rows: min-content min-content 1fr;
+    }
+
+    .shopco-cart-page .cart-page__title {
+      grid-column: 1;
+      grid-row: 2;
+    }
+
+    .shopco-cart-page .cart-page__items {
+      grid-column: 1;
+      grid-row: 3;
+    }
+
+    .shopco-cart-page .cart-page__summary {
+      grid-column: 2;
+      grid-row: 2 / -1;
+    }
+  }
+
+  .shopco-cart-page .cart-items__table-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 6.875rem minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    grid-template-areas:
+      'media details'
+      'media footer';
+    column-gap: 1rem;
+    row-gap: 0.75rem;
+    align-items: start;
+    padding: 1.25rem;
+    margin-block-end: 1rem;
+    border: 1px solid rgb(0 0 0 / 0.1);
+    border-radius: 1.25rem;
+    background-color: #ffffff;
+  }
+
+  @container cart-items (min-width: 720px) {
+    .shopco-cart-page .cart-items__table-row {
+      grid-template-columns: 6.875rem minmax(0, 1fr);
+      grid-template-rows: auto auto;
+      grid-template-areas:
+        'media details'
+        'media footer';
+    }
+
+    .shopco-cart-page .cart-items__quantity {
+      grid-area: footer;
+      margin-top: 0;
+    }
+
+    .shopco-cart-page .cart-items__price {
+      display: none;
+    }
+  }
+
+  .shopco-cart-page .cart-items__table-row:last-child {
+    margin-block-end: 0;
+  }
+
+  .shopco-cart-page .cart-items--dividers .cart-items__table-row {
+    border-bottom: 1px solid rgb(0 0 0 / 0.1);
+  }
+
+  .shopco-cart-page .cart-items__media {
+    grid-area: media;
+  }
+
+  .shopco-cart-page .cart-items__details {
+    grid-area: details;
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    padding-inline-end: 2rem;
+    color: rgb(var(--color-foreground-rgb) / 0.6);
+  }
+
+  .shopco-cart-page .cart-items__quantity {
+    grid-area: footer;
+    justify-self: end;
+    align-self: end;
+    margin-block-start: 0;
+  }
+
+  .shopco-cart-page .cart-items__price {
+    display: none;
+  }
+
+  .shopco-cart-page .cart-items__error {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .shopco-cart-page .cart-items__media-container {
+    aspect-ratio: 1;
+    background-color: rgb(0 0 0 / 0.06);
+    border-radius: 0.625rem;
+  }
+
+  .shopco-cart-page .cart-items__title {
+    font-family: var(--font-body--family);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: #000000;
+    text-transform: none;
+  }
+
+  .shopco-cart-page .cart-items__variants {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+
+  .shopco-cart-page .cart-items__variant {
+    display: block;
+    font-size: 0.875rem;
+    line-height: 1.35;
+    color: rgb(var(--color-foreground-rgb) / 0.6);
+  }
+
+  .shopco-cart-page .cart-items__variant dt,
+  .shopco-cart-page .cart-items__variant dd {
+    display: inline;
+    margin: 0;
+  }
+
+  .shopco-cart-page .cart-items__unit-price-wrapper {
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: #000000;
+  }
+
+  .shopco-cart-page .cart-items__unit-price-wrapper .compare-at-price {
+    font-weight: 400;
+    color: rgb(var(--color-foreground-rgb) / 0.6);
+  }
+
+  .shopco-cart-page .cart-items__remove {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    width: auto;
+    height: auto;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    z-index: 1;
+  }
+
+  .shopco-cart-page .cart-items__remove .svg-wrapper {
+    width: 1.125rem;
+    height: 1.25rem;
+  }
+
+  .shopco-cart-page .cart-items__quantity-controls {
+    gap: 0;
+  }
+
+  .shopco-cart-page .cart-items__quantity .quantity-selector {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 2.5rem;
+    padding: 0.375rem 0.875rem;
+    border-radius: 999px;
+    background-color: rgb(0 0 0 / 0.06);
+    border: none;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #000000;
+  }
+
+  .shopco-cart-page .cart-items__quantity .quantity-selector .button {
+    width: 1.25rem;
+    height: 1.25rem;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    color: #000000;
+  }
+
+  .shopco-cart-page .cart-items__quantity .quantity-selector input {
+    width: 1.5rem;
+    min-height: 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+    text-align: center;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #000000;
+    -moz-appearance: textfield;
+  }
+
+  .shopco-cart-page .cart-items__quantity .quantity-selector input::-webkit-outer-spin-button,
+  .shopco-cart-page .cart-items__quantity .quantity-selector input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  .shopco-cart-page .cart-summary {
+    border: 1px solid rgb(0 0 0 / 0.1);
+    border-radius: 1.25rem;
+    background-color: #ffffff;
+  }
+
+  .shopco-cart-page .cart-summary__inner {
+    align-items: stretch;
+    gap: 0;
+    padding: 1.5rem;
+    position: static;
+  }
+
+  @media screen and (min-width: 750px) {
+    .shopco-cart-page .cart-summary__inner {
+      padding: 1.75rem;
+    }
+  }
+
+  .shopco-cart-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    width: 100%;
+  }
+
+  .shopco-cart-summary__title {
+    margin: 0;
+    font-family: var(--font-body--family);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #000000;
+  }
+
+  .shopco-cart-summary__lines {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .shopco-cart-summary__line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 1rem;
+    line-height: 1.35;
+    color: #000000;
+  }
+
+  .shopco-cart-summary__line--discount .shopco-cart-summary__label,
+  .shopco-cart-summary__value--discount {
+    color: #ff3333;
+  }
+
+  .shopco-cart-summary__value--muted {
+    font-size: 0.875rem;
+    color: rgb(var(--color-foreground-rgb) / 0.6);
+    text-align: end;
+  }
+
+  .shopco-cart-summary__divider {
+    height: 1px;
+    background-color: rgb(0 0 0 / 0.1);
+    margin-block: 0.25rem;
+  }
+
+  .shopco-cart-summary__line--total {
+    font-weight: 700;
+    font-size: 1.125rem;
+  }
+
+  .shopco-cart-summary__value--total {
+    font-weight: 700;
+    font-size: 1.125rem;
+  }
+
+  .shopco-cart-summary__promo-form {
+    display: flex;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+
+  .shopco-cart-summary__promo-input-wrap {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .shopco-cart-summary__promo-icon {
+    position: absolute;
+    top: 50%;
+    left: 1rem;
+    transform: translateY(-50%);
+    width: 1.125rem;
+    height: 1.125rem;
+    color: rgb(var(--color-foreground-rgb) / 0.45);
+    pointer-events: none;
+  }
+
+  .shopco-cart-summary__promo-input {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.75rem 1rem 0.75rem 2.75rem;
+    border: none;
+    border-radius: 999px;
+    background-color: rgb(0 0 0 / 0.06);
+    font-size: 1rem;
+    line-height: 1.35;
+    color: #000000;
+  }
+
+  .shopco-cart-summary__promo-input::placeholder {
+    color: rgb(var(--color-foreground-rgb) / 0.45);
+  }
+
+  .shopco-cart-summary__promo-apply {
+    flex-shrink: 0;
+    min-height: 3rem;
+    padding-inline: 1.5rem;
+    border-radius: 999px;
+    background-color: #000000;
+    color: #ffffff;
+    border: 1px solid #000000;
+  }
+
+  .shopco-cart-summary__promo-apply:hover {
+    background-color: rgb(0 0 0 / 0.85);
+    border-color: rgb(0 0 0 / 0.85);
+  }
+
+  .shopco-cart-summary__promo-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-block-start: 0.5rem;
+    font-size: 0.875rem;
+    color: #ff3333;
+  }
+
+  .shopco-cart-summary__promo-codes {
+    display: none;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .shopco-cart-summary__promo-codes:has(.shopco-cart-summary__promo-pill) {
+    display: flex;
+  }
+
+  .shopco-cart-summary__promo-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.375rem 0.75rem;
+    border-radius: 999px;
+    background-color: rgb(0 0 0 / 0.06);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+  }
+
+  .shopco-cart-summary__promo-pill-code {
+    margin: 0;
+    max-width: 8rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .shopco-cart-summary__ctas {
+    width: 100%;
+  }
+
+  .shopco-cart-summary__checkout {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    width: 100%;
+    min-height: 3.75rem;
+    padding-inline: 1.5rem;
+    border-radius: 999px;
+    background-color: #000000;
+    color: #ffffff;
+    border: 1px solid #000000;
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  .shopco-cart-summary__checkout:hover {
+    background-color: rgb(0 0 0 / 0.85);
+    border-color: rgb(0 0 0 / 0.85);
+  }
+
+  .shopco-cart-summary__checkout-arrow {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+{% endstylesheet %}

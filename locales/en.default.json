@@ -100,6 +100,7 @@
       // Button to view filtered product results and close filter dialog
       "other": "See {{ count }} items"
     },
+    "apply_filter": "Apply Filter",
     "show_filters": "Filter",
     "show_less": "Show less",
     "show_more": "Show more",
@@ -173,6 +174,12 @@
     "cart_title": "Cart",
     "cart_subtotal": "Subtotal",
     "cart_total": "Cart total",
+    "order_summary": "Order Summary",
+    "delivery_fee": "Delivery Fee",
+    "delivery_fee_calculated_at_checkout": "Calculated at checkout",
+    "add_promo_code": "Add promo code",
+    "go_to_checkout": "Go to Checkout",
+    "discount_with_percent": "Discount (-{{ percent }}%)",
     "checkout": "Check out",
     "collection_placeholder": "Collection title",
     "discount_code": "Discount code",

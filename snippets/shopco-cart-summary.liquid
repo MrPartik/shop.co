@@ -1,0 +1,186 @@
+{%- doc -%}
+  Shop Co cart order summary — Figma layout.
+
+  @param {string} [section_id] - The section ID for cart discount component.
+{%- enddoc -%}
+
+{%- liquid
+  if settings.currency_code_enabled_cart_total
+    assign total_price = cart.total_price | money_with_currency
+    assign subtotal_price = cart.original_total_price | money_with_currency
+    assign discount_amount = cart.total_discount | money_with_currency
+  else
+    assign total_price = cart.total_price | money
+    assign subtotal_price = cart.original_total_price | money
+    assign discount_amount = cart.total_discount | money
+  endif
+
+  assign discount_percent = 0
+  if cart.original_total_price > 0 and cart.total_discount > 0
+    assign discount_percent = cart.total_discount | times: 100.0 | divided_by: cart.original_total_price | round
+  endif
+
+  if settings.show_add_discount_code
+    assign discount_codes = cart.cart_level_discount_applications | where: 'type', 'discount_code' | map: 'title'
+    for item in cart.items
+      for allocation in item.line_level_discount_allocations
+        if allocation.discount_application.type == 'discount_code'
+          assign discount_codes = item.line_level_discount_allocations | slice: forloop.index0 | map: 'discount_application' | map: 'title' | concat: discount_codes
+        endif
+      endfor
+    endfor
+    assign discount_codes = discount_codes | uniq
+  endif
+-%}
+
+<div class="shopco-cart-summary">
+  <h2 class="shopco-cart-summary__title">{{ 'content.order_summary' | t }}</h2>
+
+  <div class="shopco-cart-summary__lines">
+    <div class="shopco-cart-summary__line">
+      <span class="shopco-cart-summary__label">{{ 'content.cart_subtotal' | t }}</span>
+      <span
+        class="shopco-cart-summary__value"
+        data-testid="cart-subtotal-value"
+      >
+        {{- subtotal_price -}}
+      </span>
+    </div>
+
+    {%- if cart.total_discount > 0 -%}
+      <div class="shopco-cart-summary__line shopco-cart-summary__line--discount">
+        <span class="shopco-cart-summary__label">
+          {%- if discount_percent > 0 -%}
+            {{ 'content.discount_with_percent' | t: percent: discount_percent }}
+          {%- else -%}
+            {{ 'content.discount' | t }}
+          {%- endif -%}
+        </span>
+        <span class="shopco-cart-summary__value shopco-cart-summary__value--discount">-{{ discount_amount }}</span>
+      </div>
+    {%- endif -%}
+
+    <div class="shopco-cart-summary__line shopco-cart-summary__line--delivery">
+      <span class="shopco-cart-summary__label">{{ 'content.delivery_fee' | t }}</span>
+      <span class="shopco-cart-summary__value shopco-cart-summary__value--muted">
+        {{ 'content.delivery_fee_calculated_at_checkout' | t }}
+      </span>
+    </div>
+
+    <div class="shopco-cart-summary__divider" aria-hidden="true"></div>
+
+    <div class="shopco-cart-summary__line shopco-cart-summary__line--total">
+      <span class="shopco-cart-summary__label">{{ 'content.cart_total' | t }}</span>
+      <text-component
+        ref="cartTotal"
+        value="{{ total_price | strip_html }}"
+        class="shopco-cart-summary__value shopco-cart-summary__value--total"
+        data-testid="cart-total-value"
+        data-cart-subtotal
+      >
+        {{ total_price }}
+      </text-component>
+    </div>
+  </div>
+
+  {%- if settings.show_add_discount_code -%}
+    <div class="shopco-cart-summary__promo">
+      <cart-discount-component
+        {% if section_id != blank %}
+          data-section-id="{{ section_id }}"
+        {% endif %}
+      >
+        <form
+          on:submit="/applyDiscount"
+          onsubmit="return false;"
+          class="shopco-cart-summary__promo-form"
+        >
+          <label
+            for="cart-discount"
+            class="visually-hidden"
+          >
+            {{- 'accessibility.discount' | t -}}
+          </label>
+          <div class="shopco-cart-summary__promo-input-wrap">
+            <span class="shopco-cart-summary__promo-icon svg-wrapper">
+              {{- 'icon-discount.svg' | inline_asset_content -}}
+            </span>
+            <input
+              id="cart-discount"
+              class="shopco-cart-summary__promo-input"
+              type="text"
+              name="discount"
+              placeholder="{{ 'content.add_promo_code' | t }}"
+              required
+              data-skip-node-update
+            >
+          </div>
+          <button
+            type="submit"
+            class="button shopco-cart-summary__promo-apply"
+          >
+            <span class="button-text">{{ 'actions.apply' | t }}</span>
+          </button>
+        </form>
+        <div
+          class="shopco-cart-summary__promo-error hidden"
+          role="alert"
+          ref="cartDiscountError"
+        >
+          <span class="svg-wrapper">
+            {{- 'icon-error.svg' | inline_asset_content -}}
+          </span>
+          <small
+            class="shopco-cart-summary__promo-error-text hidden"
+            ref="cartDiscountErrorDiscountCode"
+          >
+            {{ 'content.discount_code_error' | t: code: 'test' }}
+          </small>
+          <small
+            class="shopco-cart-summary__promo-error-text hidden"
+            ref="cartDiscountErrorShipping"
+          >
+            {{ 'content.shipping_discount_error' | t }}
+          </small>
+        </div>
+        <ul class="shopco-cart-summary__promo-codes">
+          {% for discount_code in discount_codes %}
+            <li
+              class="shopco-cart-summary__promo-pill"
+              data-discount-code="{{ discount_code }}"
+              aria-label="{{ 'accessibility.discount_applied' | t: code: discount_code }}"
+            >
+              <p class="shopco-cart-summary__promo-pill-code">{{ discount_code }}</p>
+              <button
+                type="button"
+                on:click="/removeDiscount"
+                class="shopco-cart-summary__promo-pill-remove svg-wrapper svg-wrapper--smaller button-unstyled"
+                aria-label="{{ 'actions.remove_discount' | t: code: discount_code }}"
+              >
+                {{- 'icon-filters-close.svg' | inline_asset_content -}}
+              </button>
+            </li>
+          {% endfor %}
+        </ul>
+      </cart-discount-component>
+    </div>
+  {%- endif -%}
+
+  <div class="shopco-cart-summary__ctas">
+    <button
+      type="submit"
+      id="checkout"
+      class="button shopco-cart-summary__checkout"
+      name="checkout"
+      {% if cart == empty %}
+        disabled
+      {% endif %}
+      form="cart-form"
+    >
+      <span class="button-text">{{ 'content.go_to_checkout' | t }}</span>
+      <span class="svg-wrapper shopco-cart-summary__checkout-arrow">
+        {{- 'icon-arrow.svg' | inline_asset_content -}}
+      </span>
+    </button>
+  </div>
+</div>

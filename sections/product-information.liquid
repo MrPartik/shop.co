@@ -176,6 +176,8 @@
   additional_blocks: additional_blocks
 %}
 
+{% render 'shopco-product-page-styles' %}
+
 {% stylesheet %}
   .sticky-add-to-cart__bar {
     position: fixed;
@@ -365,6 +367,9 @@
 {
   "name": "t:names.product_information",
   "blocks": [
+    {
+      "type": "product-tabs"
+    },
     {
       "type": "@theme"
     },

@@ -530,11 +530,11 @@
 
         {% if products_count > 0 %}
           <button
-            class="button facets__see-results"
+            class="button facets__see-results shopco-facets__apply-filter"
             type="button"
             on:click="#filters-drawer/close"
           >
-            {{- 'actions.see_items' | t: count: products_count -}}
+            {{- 'actions.apply_filter' | t -}}
           </button>
         {% endif %}
       </div>
